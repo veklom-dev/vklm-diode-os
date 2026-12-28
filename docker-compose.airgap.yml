@@ -1,0 +1,48 @@
+services:
+  vklm-diode-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: veklom/diode-gateway:4.0.0
+    container_name: vklm-diode-gateway
+    restart: unless-stopped
+    # True air-gap isolation: set internal: true on network so zero public internet egress is possible
+    networks:
+      - enclave_internal
+    ports:
+      - "127.0.0.1:3145:3145"
+      - "127.0.0.1:9460:9460"
+    volumes:
+      - vklm_diode_data:/data
+    environment:
+      NODE_ENV: production
+      PORT: "3145"
+      VKLM_STATE_DB: /data/vklm-diode-state.sqlite
+      VKLM_KEY_PROVIDER: ${VKLM_KEY_PROVIDER:-encrypted-keyfile}
+      VKLM_KEYFILE_PATH: /data/vchip-enclave.key.json
+      VKLM_KEYFILE_PASSPHRASE: ${VKLM_KEYFILE_PASSPHRASE:-CHANGE_ME_AT_LEAST_16_CHARS}
+      VKLM_VAULT_KEY: ${VKLM_VAULT_KEY:-}
+      VKLM_ADMIN_PASSCODE: ${VKLM_ADMIN_PASSCODE:-}
+      VKLM_REQUIRE_AUTH: "true"
+      VKLM_AI_PROVIDER: ${VKLM_AI_PROVIDER:-offline}
+      VKLM_OPENAI_BASE_URL: ${VKLM_OPENAI_BASE_URL:-}
+      VKLM_OPENAI_MODEL: ${VKLM_OPENAI_MODEL:-llama3.2}
+      VKLM_RAW_INGRESS_PORT: "9460"
+      VKLM_EGRESS_ALLOWLIST: ${VKLM_EGRESS_ALLOWLIST:-}
+      VKLM_COMMERCIAL_TIER: ${VKLM_COMMERCIAL_TIER:-sovereign_airgap}
+      VKLM_SITE_NAME: ${VKLM_SITE_NAME:-Primary-AirGap-Enclave}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  enclave_internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  vklm_diode_data:

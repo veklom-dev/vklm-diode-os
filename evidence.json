@@ -1,0 +1,59 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "productId": "VKLM-DIODE-001",
+  "lastReviewed": "2026-12-28",
+  "independentVerificationStatus": "PENDING",
+  "evidence": [
+    {
+      "id": "VKLM-EVD-001",
+      "claimId": "VKLM-CAP-001",
+      "status": "VERIFIED",
+      "scope": "AUTOMATED_UNIT_AND_INTEGRATION_TEST",
+      "artifact": "src/core/engine.test.ts",
+      "reproductionCommand": "npm test",
+      "testDate": "2026-12-28",
+      "independentVerification": false
+    },
+    {
+      "id": "VKLM-EVD-002",
+      "claimId": "VKLM-CAP-002",
+      "status": "VERIFIED",
+      "scope": "HOST_BENCHMARK_AND_STRESS_SIMULATION",
+      "artifact": "scripts/bio-architecture-benchmark.mjs",
+      "reproductionCommand": "npm run bench:bio && npm run demo:fec",
+      "testDate": "2026-12-28",
+      "independentVerification": false
+    },
+    {
+      "id": "VKLM-EVD-003",
+      "claimId": "VKLM-CAP-003",
+      "status": "VERIFIED",
+      "scope": "AUTOMATED_UNIT_AND_WAL_RESTART_TEST",
+      "artifact": "src/core/engine.test.ts",
+      "reproductionCommand": "npm test",
+      "testDate": "2026-12-28",
+      "independentVerification": false
+    },
+    {
+      "id": "VKLM-EVD-004",
+      "claimId": "VKLM-CAP-004",
+      "status": "VERIFIED",
+      "scope": "LIVE_LOCAL_PILOT_AND_CONNECTOR_TESTS",
+      "artifact": "scripts/pilot-5min.mjs",
+      "reproductionCommand": "npm run pilot && npm test",
+      "testDate": "2026-12-28",
+      "independentVerification": false
+    },
+    {
+      "id": "VKLM-EVD-005",
+      "claimId": "VKLM-CAP-005",
+      "status": "VERIFIED",
+      "scope": "OFFLINE_CRYPTO_VERIFIER_AND_SBOM",
+      "artifact": "scripts/verify-bundle.mjs",
+      "reproductionCommand": "npm run sbom && npm run kit:seal && npm test",
+      "testDate": "2026-12-28",
+      "independentVerification": false
+    }
+  ]
+}

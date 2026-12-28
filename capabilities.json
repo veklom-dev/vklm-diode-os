@@ -1,0 +1,51 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "productId": "VKLM-DIODE-001",
+  "productVersion": "4.0.0",
+  "lastReviewed": "2026-12-28",
+  "capabilities": [
+    {
+      "id": "VKLM-CAP-001",
+      "name": "1,460-Byte Wire Framing & Allowlisted Socket Egress",
+      "status": "VERIFIED",
+      "evidenceIds": ["VKLM-EVD-001"],
+      "falsificationCondition": "Any 1-bit tamper passing CRC-32C/Ed25519 or unapproved host bypassing EGRESS_ALLOWLIST_BLOCKED."
+    },
+    {
+      "id": "VKLM-CAP-002",
+      "name": "Dual-Mode GF(2^8) FEC & Hardened Pitcher-Catcher UDP Transport",
+      "status": "VERIFIED",
+      "evidenceIds": ["VKLM-EVD-002"],
+      "falsificationCondition": "Failure to reconstruct bit-exact payload within E_max or Catcher accepting oversized/path-traversal/forged-signature datagrams."
+    },
+    {
+      "id": "VKLM-CAP-003",
+      "name": "VirtualDB Volatile-RAM CoW Overlay & Law 0 Anti-Replay Gate",
+      "status": "VERIFIED",
+      "evidenceIds": ["VKLM-EVD-003"],
+      "falsificationCondition": "Any non-zero physicalDiskBytesMutated during staging/rollback or any burned lease accepted after restart."
+    },
+    {
+      "id": "VKLM-CAP-004",
+      "name": "Drop-In Ecosystem Connectors & Skies/ActiveCore Bridge",
+      "status": "VERIFIED",
+      "evidenceIds": ["VKLM-EVD-004"],
+      "falsificationCondition": "Any industrial write opcode succeeding across the mirror or unmasked PCI PAN/CVV leaking through the CDR proxy."
+    },
+    {
+      "id": "VKLM-CAP-005",
+      "name": "Offline-Verifiable Compliance Bundles & CycloneDX 1.5 SBOM",
+      "status": "VERIFIED",
+      "evidenceIds": ["VKLM-EVD-005"],
+      "falsificationCondition": "Any 1-character tamper in an exported compliance bundle passing verify-bundle.mjs."
+    },
+    {
+      "id": "VKLM-CAP-006",
+      "name": "Hardware PKCS#11 HSM & Physical Optical Diode Binding",
+      "status": "PLANNED",
+      "evidenceIds": [],
+      "falsificationCondition": "Reporting hardwareBacked=true when no physical PKCS#11 HSM is attached."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "productId": "VKLM-DIODE-001",
+  "lastReviewed": "2026-12-28",
+  "limitations": [
+    {
+      "id": "VKLM-LIM-001",
+      "description": "Default key providers (software-ram / encrypted-keyfile) are software-backed (hardwareBacked: false).",
+      "impact": "Does not independently satisfy FIPS 140-3 Level 3 hardware root-of-trust requirements.",
+      "mitigation": "Attach a vendor PKCS#11 HSM binding and physical optical diode hardware.",
+      "status": "OPEN"
+    },
+    {
+      "id": "VKLM-LIM-002",
+      "description": "Independent third-party security audit and formal regulatory accreditation are pending.",
+      "impact": "Automated developer/CI tests cannot be cited as independent certification.",
+      "mitigation": "Provide reproducible test suite, CycloneDX 1.5 SBOM, and offline verifier for independent review.",
+      "status": "OPEN"
+    },
+    {
+      "id": "VKLM-LIM-003",
+      "description": "Pure TypeScript GF(2^8) FEC achieves ~447 Mbps single-core throughput at k=8, 1,200B shards.",
+      "impact": "10 Gbps line-rate CDS workloads require native SIMD/Rust offload.",
+      "mitigation": "Use k=8 sub-batched profiles for sub-Gbps enclaves; native Rust FEC offload is planned.",
+      "status": "OPEN"
+    }
+  ]
+}

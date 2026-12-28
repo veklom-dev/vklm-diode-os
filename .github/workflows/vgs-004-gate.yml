@@ -1,0 +1,30 @@
+name: VGS-004 Repository Compliance & Verification Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  vgs-004-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: VGS-004 Corporate Repository & Evidence Gate
+        run: node scripts/validate-vgs-004.mjs
+      - name: TypeScript Strict Lint
+        run: npm run lint
+      - name: Full Unit & Integration Test Suite (24/24)
+        run: npm test
+      - name: Production Vite Build
+        run: npm run build
+      - name: Live UDP FEC Impairment Recovery Demo
+        run: npm run demo:fec
+      - name: Assemble Sealed Release Kit & CycloneDX 1.5 SBOM
+        run: npm run kit:seal

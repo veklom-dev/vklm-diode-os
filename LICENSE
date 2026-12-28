@@ -1,0 +1,28 @@
+VEKLOM INC. PROPRIETARY EVALUATION LICENSE (PENDING FORMAL COUNSEL REVIEW)
+Copyright (c) 2026 Veklom Inc. All rights reserved.
+
+This repository ("Veklom Diode Gateway" / "vklm-diode-os") is made publicly
+visible for technical discovery, security evaluation, and reproducibility
+testing only.
+
+1. Permitted Evaluation Use
+   You may clone, inspect, build, and execute this software in non-production
+   evaluation environments solely to verify documented capabilities, run the
+   included test suites, and evaluate integration with VEKLOM platforms.
+
+2. Restrictions
+   Without a separate written commercial license agreement executed with
+   Veklom Inc., you may not:
+   (a) deploy this software in production or commercial service;
+   (b) redistribute, sublicense, sell, or host this software for third parties;
+   (c) remove copyright, trademark, or third-party notices.
+
+3. Third-Party Components
+   Third-party dependencies remain subject to their respective open-source
+   licenses as documented in NOTICE.md and the generated CycloneDX 1.5 SBOM.
+
+4. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED.
+
+Commercial licensing inquiries: anthony@veklom.com | https://veklom.com

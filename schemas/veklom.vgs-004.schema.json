@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veklom.com/schemas/vgs-004-manifest-v1.0.0-draft.json",
+  "title": "VEKLOM VGS-004 Corporate Repository Manifest Schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "organization",
+    "product",
+    "repository",
+    "capabilities",
+    "limitations",
+    "architecture",
+    "distribution",
+    "verification",
+    "security",
+    "privacy",
+    "intellectual_property",
+    "licensing",
+    "commercial",
+    "discovery",
+    "governance",
+    "roadmap",
+    "support",
+    "contributions",
+    "legal",
+    "manifest"
+  ],
+  "properties": {
+    "schema": {
+      "type": "object",
+      "required": ["id", "version", "manifest_type", "visibility"],
+      "properties": {
+        "id": { "const": "VGS-004" },
+        "version": { "type": "string", "minLength": 1 },
+        "manifest_type": { "const": "corporate-product" },
+        "visibility": { "enum": ["public", "restricted"] }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": ["legal_name", "brand_name", "jurisdiction", "governing_statute", "website"],
+      "properties": {
+        "legal_name": { "const": "Veklom Inc." },
+        "brand_name": { "const": "VEKLOM" },
+        "jurisdiction": { "const": "CA" }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "slug", "version", "development_status", "commercial_status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^VKLM-[A-Z0-9-]+$" },
+        "development_status": { "enum": ["VERIFIED", "IMPLEMENTED", "EXPERIMENTAL", "PLANNED", "DEPRECATED"] },
+        "commercial_status": { "enum": ["RESEARCH", "PREVIEW", "PILOT", "AVAILABLE"] }
+      }
+    }
+  }
+}
