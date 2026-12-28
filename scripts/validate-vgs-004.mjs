@@ -145,6 +145,14 @@ if (fs.existsSync(path.join(root, 'capabilities.json')) && fs.existsSync(path.jo
   else fail('verified_capabilities_backed_by_evidence', unsupported.join('; '));
 }
 
+// 5. Purge guard: zero AI Studio / Studio AI branding or hidden .aistudio folders
+const forbiddenBrandingFiles = ['.aistudio', 'metadata.json'].filter((rel) => fs.existsSync(path.join(root, rel)));
+if (forbiddenBrandingFiles.length === 0) {
+  pass('no_studio_ai_branding_artifacts');
+} else {
+  fail('no_studio_ai_branding_artifacts', `Found forbidden files/folders: ${forbiddenBrandingFiles.join(', ')}`);
+}
+
 const ok = errors.length === 0;
 console.log(JSON.stringify({ standard: 'VGS-004', passed: ok, totalChecks: checks.length, checks, errors }, null, 2));
 process.exit(ok ? 0 : 1);

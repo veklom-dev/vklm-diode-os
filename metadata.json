@@ -1,6 +1,0 @@
-{
-  "name": "VKLM Diode OS",
-  "description": "Air-Gapped 1460-Byte Optical Diode, VirtualDB RAM Hypervisor, GraphQL MCPApp, and Zero-Fragmentation BSD TCP Gateway.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
