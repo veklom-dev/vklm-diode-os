@@ -6,11 +6,11 @@
 
 schema:
   id: "VGS-004"
-  version: "1.0.0-draft"
+  version: "1.0.0"
   manifest_type: "corporate-product"
   visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
+  validation_status: "CONDITIONAL_PASS"
+  last_reviewed: "2026-12-29"
 
 organization:
   legal_name: "Veklom Inc."
@@ -60,7 +60,7 @@ product:
     - "Standalone FIPS 140-3 Level 3 hardware attestation without an attached PKCS#11 HSM"
 
 repository:
-  id: "VKLM-REPO-DIODE-001"
+  id: "VKLM-REPO-002"
   name: "vklm-diode-os"
   url: "https://github.com/veklom-dev/vklm-diode-os"
   classification: "SOURCE"
@@ -82,7 +82,7 @@ capabilities:
     - id: "VKLM-CAP-001"
       name: "1,460-Byte Wire Framing & Allowlisted Socket Egress"
       description: "Exact 1,460-byte Big-Endian framing with RFC 3720 CRC-32C, Ed25519 signing, raw TCP ingress (:9460), and admin-allowlisted TCP/TLS/UDP egress."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-001"
       supported_versions:
@@ -90,11 +90,11 @@ capabilities:
       supported_environments:
         - "Node.js >= 22.12 LTS (Windows x64, Linux x64/arm64)"
       falsification_condition: "Any 1-bit frame tamper passing CRC-32C or Ed25519 verification, or any unapproved external host bypassing EGRESS_ALLOWLIST_BLOCKED."
-      last_verified: "2026-12-28"
+      last_verified: "2026-12-29"
     - id: "VKLM-CAP-002"
       name: "Dual-Mode GF(2^8) FEC & Hardened Pitcher-Catcher UDP Transport"
       description: "Adaptive k=8 sub-batched 1,200B Reed-Solomon and Rateless Fountain FEC with CDR/PCI masking, leaky-bucket pacing, 8 MB saturating memory cap, and 2,048-batch LRU."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-002"
       supported_versions:
@@ -106,7 +106,7 @@ capabilities:
     - id: "VKLM-CAP-003"
       name: "VirtualDB Volatile-RAM CoW Overlay & Law 0 Anti-Replay Gate"
       description: "Zero-disk-mutation 3-bucket RAM overlay with SHA-256 Merkle proofs, single-use Ed25519 CapabilityLeases, and SQLite WAL CR1 epoch persistence."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-003"
       supported_versions:
@@ -118,7 +118,7 @@ capabilities:
     - id: "VKLM-CAP-004"
       name: "Drop-In Ecosystem Connectors & Skies/ActiveCore Bridge"
       description: "RFC 5426 Syslog UDP, Webhook CDR/PCI proxy, read-only OPC-UA/Modbus mirror, Splunk HEC/MS Sentinel formatters, optical QR frame output, and Skies/ActiveCore client."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-004"
       supported_versions:
@@ -130,7 +130,7 @@ capabilities:
     - id: "VKLM-CAP-005"
       name: "Offline-Verifiable Compliance Bundles & CycloneDX 1.5 SBOM"
       description: "RFC 8785 canonical compliance bundles signed with Ed25519, standalone offline verifier (verify-bundle.mjs), CycloneDX 1.5 SBOM, and SHA256SUMS-sealed release kit."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-005"
       supported_versions:
@@ -233,7 +233,7 @@ distribution:
     sbom_available: true
 
 verification:
-  overall_status: "AUTOMATED_TESTS_PASSING"
+  overall_status: "VERIFIED_LOCAL"
   reproducibility:
     documented: true
     independently_reproduced: false
@@ -242,53 +242,53 @@ verification:
   evidence:
     - id: "VKLM-EVD-001"
       claim_id: "VKLM-CAP-001"
-      status: "VERIFIED"
+      status: "VERIFIED_LOCAL"
       evidence_type: "TEST_REPORT"
       artifact_url: "src/core/engine.test.ts"
       artifact_sha256: null
-      source_commit: null
-      environment_reference: "Windows 11 x64 / Node.js v22.23.5"
-      test_date: "2026-12-28"
+      source_commit: "e77ed6af0a66dd24ea741904998166414bb545a0"
+      environment_reference: "Windows 11 x64 / Node.js v22.23.5 (24/24 pass)"
+      test_date: "2026-12-29"
       independent_verification: false
     - id: "VKLM-EVD-002"
       claim_id: "VKLM-CAP-002"
-      status: "VERIFIED"
+      status: "VERIFIED_LOCAL"
       evidence_type: "BENCHMARK_AND_STRESS_TEST"
       artifact_url: "scripts/bio-architecture-benchmark.mjs"
       artifact_sha256: null
-      source_commit: null
+      source_commit: "e77ed6af0a66dd24ea741904998166414bb545a0"
       environment_reference: "Windows 11 x64 / Node.js v22.23.5"
       test_date: "2026-12-28"
       independent_verification: false
     - id: "VKLM-EVD-003"
       claim_id: "VKLM-CAP-003"
-      status: "VERIFIED"
+      status: "VERIFIED_LOCAL"
       evidence_type: "TEST_REPORT"
       artifact_url: "src/core/engine.test.ts"
       artifact_sha256: null
-      source_commit: null
-      environment_reference: "Windows 11 x64 / Node.js v22.23.5"
-      test_date: "2026-12-28"
+      source_commit: "e77ed6af0a66dd24ea741904998166414bb545a0"
+      environment_reference: "Windows 11 x64 / Node.js v22.23.5 (24/24 pass)"
+      test_date: "2026-12-29"
       independent_verification: false
     - id: "VKLM-EVD-004"
       claim_id: "VKLM-CAP-004"
-      status: "VERIFIED"
+      status: "DEVELOPER_REPORTED"
       evidence_type: "PILOT_EXECUTION"
       artifact_url: "scripts/pilot-5min.mjs"
       artifact_sha256: null
       source_commit: null
-      environment_reference: "Windows 11 x64 / Node.js v22.23.5 + live Skies :5000"
+      environment_reference: "Windows 11 x64 / Node.js v22.23.5"
       test_date: "2026-12-28"
       independent_verification: false
     - id: "VKLM-EVD-005"
       claim_id: "VKLM-CAP-005"
-      status: "VERIFIED"
+      status: "VERIFIED_LOCAL"
       evidence_type: "OFFLINE_VERIFIER_AND_SBOM"
       artifact_url: "scripts/verify-bundle.mjs"
       artifact_sha256: null
-      source_commit: null
+      source_commit: "e77ed6af0a66dd24ea741904998166414bb545a0"
       environment_reference: "Windows 11 x64 / Node.js v22.23.5"
-      test_date: "2026-12-28"
+      test_date: "2026-12-29"
       independent_verification: false
   ci:
     provider: "GitHub Actions"
@@ -489,9 +489,9 @@ legal:
   disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
 
 manifest:
-  version: "1.0.0-draft"
+  version: "1.0.0"
   generated_at: "2026-12-28T19:40:00Z"
-  updated_at: "2026-12-28T19:40:00Z"
+  updated_at: "2026-12-29T13:45:00Z"
   source_of_truth: "CORPORATE_REGISTRY"
   approved_for_publication: false
   validation:
@@ -500,3 +500,62 @@ manifest:
     claims_passed: true
     ip_review_passed: false
     security_review_passed: false
+
+extensions:
+  VGS-004-IP:
+    division: "Sovereign Infrastructure & Boundary Security"
+    original_author_recorded: true
+    legal_owner: "Veklom Inc."
+    assignment_status: "PENDING_LEGAL_CLOSURE"
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: true
+    patent_disclosure_status: "NOT_DECLARED"
+    public_release_authorization: "PENDING_REVIEW"
+  VGS-004-SEC:
+    secret_scan_status: "PASS"
+    history_secret_scan_status: "PENDING"
+    push_protection_enabled: true
+    private_vulnerability_reporting: true
+    dependency_audit_status: "PENDING"
+    security_policy_file: "SECURITY.md"
+    security_contact: "security@veklom.com"
+    rotation_status: "NOT_REQUIRED"
+  VGS-004-EVD:
+    verification_taxonomy_version: "1.0.0"
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+      - "Physical optical diode and PKCS#11 HSM hardware attestation"
+      - "Formal legal counsel review of IP assignment and license"
+    ci_workflow_ref: ".github/workflows/vgs-004-gate.yml"
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: "1.0.0"
+    release_decision: "CONDITIONAL_PASS"
+    release_channel: "PREVIEW"
+    signing_status: "UNSIGNED_OPEN_GATE"
+    rollback_plan_documented: true
+  VGS-004-CORP:
+    legal_entity: "Veklom Inc."
+    governing_statute: "Canada Business Corporations Act"
+    jurisdiction: "CA"
+    incorporation_status: "VERIFIED"
+    counsel_review_status: "PENDING_COUNSEL_REVIEW"
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: "https://github.com/veklom-dev/vklm-diode-os"
+    mirror_of: null
+    pinned_profile_repo: true
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: "CycloneDX"
+    spec_version: "1.5"
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
