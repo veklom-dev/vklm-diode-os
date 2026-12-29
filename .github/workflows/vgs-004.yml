@@ -1,0 +1,54 @@
+name: VGS-004 Compliance Gate
+
+on:
+  push:
+    branches: [main, hardening/cappo-diagnostics]
+  pull_request:
+    branches: [main]
+
+jobs:
+  vgs-004:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Verify VGS-004 governance files and manifest
+        run: |
+          python - <<'PY'
+          import os, re, sys, yaml
+
+          required = ["LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".github/CODEOWNERS", "README.md", "veklom.yaml"]
+          missing = [f for f in required if not os.path.isfile(f)]
+          if missing:
+              print("HOLD: missing required files:", missing)
+              sys.exit(1)
+
+          with open("veklom.yaml", "r", encoding="utf-8-sig") as fh:
+              data = yaml.safe_load(fh)
+          if not isinstance(data, dict) or data.get("schema", {}).get("id") != "VGS-004":
+              print("HOLD: invalid veklom.yaml schema.id")
+              sys.exit(1)
+
+          readme = open("README.md", "r", encoding="utf-8").read()
+          for label, pat in [
+              ("CRA_BN_FORMAT", r"\b\d{9}\s*RC\d{4}\b"),
+              ("PRIVATE_KEY_BLOCK", r"-----BEGIN\s+[A-Z ]*PRIVATE KEY-----"),
+              ("LIVE_API_KEY", r"\bsk_live_[A-Za-z0-9]{12,}"),
+              ("GITHUB_PAT", r"\b(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"),
+              ("GOOGLE_KEY", r"\bAIzaSy[A-Za-z0-9_-]{20,}"),
+          ]:
+              if re.search(pat, readme, re.IGNORECASE):
+                  print(f"HOLD: forbidden pattern {label} in README.md")
+                  sys.exit(1)
+
+          print("VGS-004 baseline check PASSED:", data.get("product", {}).get("slug"))
+          PY

@@ -38,11 +38,20 @@
 
 Corporate identity verification:
 - Legal name: **Veklom Inc.**
-- Incorporation number: **CBCA #1846466-9** (CRA BN: `731336178 RC0001`)
+- Incorporation number: **CBCA #1846466-9**
 - Corporate record reference: [Corporations Canada Federal Search (#18464669)](http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA)
 - Verification date: `2026-12-28`
 
 *Corporate identity does not establish ownership of every asset contained in this repository.*
+
+### Verification Status & Open Gates
+
+| Surface | Status | Scope |
+|---|---|---|
+| TypeScript check, tests, build & VGS-004 script | `VERIFIED_LOCAL` | Reproducible via `npm run lint`, `npm test`, `npm run build`, `node scripts/validate-vgs-004.mjs` |
+| Hosted CI workflows | `CI_CONFIGURED` | `.github/workflows/vgs-004-gate.yml` and `.github/workflows/vgs-004.yml` |
+| Hardware HSM / optical diode verification | `OPEN_HARDWARE_GATE` | Physical optical diode / HSM certification pending external hardware audit |
+| Legal IP & commercial license review | `OPEN_LEGAL_GATE` | `approved_for_publication: false` in `veklom.yaml` pending formal counsel review |
 
 ---
 
