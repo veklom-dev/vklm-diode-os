@@ -1,0 +1,142 @@
+{
+  "locale": "fr-CA",
+  "switchTo": "EN-CA",
+  "brandTagline": "INTELLIGENCE. INGÉNIERIE. VÉRIFIÉE.",
+  "nav": {
+    "hub": "Portail",
+    "skies": "Skies",
+    "box": "Box",
+    "dome": "Dome",
+    "triad": "Triad",
+    "activecore": "ActiveCore",
+    "kinetic3d": "Kinetic3D",
+    "allProducts": "Tous les produits (29+)",
+    "allProductsTitle": "Répertoire complet de l’écosystème VEKLOM",
+    "allProductsSub": "Produits phares, frontières de sécurité, moteurs spatiaux et normes évaluées sous LCSA #1846466-9.",
+    "close": "Fermer",
+    "readiness": "Matrice de préparation"
+  },
+  "epistemic": {
+    "legend": "Découvrable ≠ Autorisé ≠ Exécuté ≠ Vérifié",
+    "unknown": "Inactif / Non mesuré",
+    "active": "En direct / En cours",
+    "present": "Présent / HTTP 200 (Non vérifié indépendamment)",
+    "verified": "Vérifié indépendamment",
+    "degraded": "Dégradé / En attente",
+    "failed": "Échoué / Refusé (HTTP 423)"
+  },
+  "telemetry": {
+    "title": "Télémétrie hybride infonuagique et locale",
+    "cloudPlaneLabel": "PLAN INFONUAGIQUE",
+    "cloudActive": "ACTIF (CF EDGE)",
+    "cloudDegraded": "DÉGRADÉ (REPLI EDGE)",
+    "edgePop": "Point d’accès Edge",
+    "chainLabel": "Base Sepolia (84532)",
+    "blockLabel": "Bloc",
+    "latencyLabel": "Latence RPC Edge",
+    "localHybridLabel": "HYBRIDE LOCAL",
+    "localStandby": "EN VEILLE (SONDAGE SUR DEMANDE)",
+    "localConnected": "ACTIF (V-BRIDGE :47821)",
+    "localOffline": "HORS LIGNE (MODE INFONUAGIQUE)",
+    "probeBtn": "Sonder V-Bridge local",
+    "refreshBtn": "Actualiser la télémétrie",
+    "probeNote": "En HTTPS, l’adresse locale 127.0.0.1:47821 est sondée uniquement sur clic explicite afin d’éviter toute erreur de contenu mixte dans la console."
+  },
+  "downloads": {
+    "title": "Téléchargement public et utilisation immédiate",
+    "sub": "Téléchargez les sources, installez via CLI/SDK ou récupérez la version publiée directement. Aucune inscription requise pour l’évaluation locale.",
+    "repoBtn": "Dépôt GitHub ↗",
+    "zipBtn": "Télécharger l’archive ZIP ↓",
+    "releaseBtn": "Versions publiées ↗",
+    "copyBtn": "Copier",
+    "copiedBtn": "Copié ✓",
+    "cliLabel": "Commande CLI / Installation",
+    "quickstartLabel": "Vérification de démarrage rapide"
+  },
+  "meter": {
+    "title": "Basculement gratuit-à-payant et immunité aux attaques",
+    "sub": "Chaque visiteur reçoit 10 000 actions gouvernées gratuites/mois sur un compteur dédié. Les attaques bloquées coûtent 0,00 $ (HTTP 423) et le dépassement est plafonné automatiquement à 49 $/mois.",
+    "freeQuotaLabel": "Allocation mensuelle gratuite",
+    "usedLabel": "Actions gouvernées utilisées",
+    "blockedLabel": "Attaques bloquées (Immunité 0,00 $)",
+    "capLabel": "Plafond automatique mensuel",
+    "statusLabel": "État du compteur",
+    "statusFree": "ALLOCATION GRATUITE ACTIVE",
+    "status402": "QUOTA ATTEINT — HTTP 402 PAIEMENT REQUIS",
+    "statusUnlocked": "DROIT PAYANT ACTIF",
+    "runActionBtn": "Exécuter une action gouvernée",
+    "testImmunityBtn": "Tester l’immunité (0,00 $ · HTTP 423)",
+    "testSwitchoverBtn": "Tester le basculement (10 001e appel → HTTP 402)",
+    "refreshBtn": "Synchroniser le compteur",
+    "meterKeyLabel": "Clé de compteur visiteur",
+    "lastResponseLabel": "Réponse Edge en direct"
+  },
+  "monetization": {
+    "title": "S’inscrire et adhérer — Paiement par carte et x402",
+    "sub": "Aucun portefeuille crypto requis. Abonnez-vous par carte bancaire via Stripe Checkout ou suivez le parcours x402 Base USDC en 60 secondes ci-dessous.",
+    "cardTabTitle": "Option A · Paiement par carte (Sans cryptomonnaie)",
+    "cardModeSandbox": "MODE TEST (Bac à sable Stripe · acct_1UO8nXHsNxA3m5RY)",
+    "cardModeLive": "MODE PRODUCTION (Stripe en direct)",
+    "cardBtn": "S’inscrire et adhérer (Carte) →",
+    "cardOpening": "Création de la session Stripe Checkout...",
+    "cardErrorPrefix": "Paiement indisponible :",
+    "tiers": {
+      "free": {
+        "name": "Souverain Gratuit",
+        "price": "0 $",
+        "period": "/ mois",
+        "desc": "10 000 actions gouvernées gratuites/mois · CLI local et télémétrie Edge · Immunité (0,00 $)"
+      },
+      "creator": {
+        "name": "Créateur / Pro",
+        "price": "29 $",
+        "period": "USD / mois",
+        "desc": "100 000 actions gouvernées/mois · Reçus signés Ed25519 · Routage Edge prioritaire"
+      },
+      "team": {
+        "name": "Équipe Pro",
+        "price": "49 $",
+        "period": "USD / mois (Plafond auto.)",
+        "desc": "Plafond automatique 49 $/mois anti-surprise · Espaces d’équipe · Journal d’audit et export SIEM"
+      },
+      "enterprise": {
+        "name": "Entreprise Souveraine",
+        "price": "2 500 $",
+        "period": "USD / mois",
+        "desc": "Frontière Québec/Canada dédiée · Conformité Loi 25 / OSFI E-23 · Diode unidirectionnelle"
+      }
+    },
+    "x402Title": "Option B · Nouveau sur x402 ? Adhérez en 60 s (USDC sur Base)",
+    "x402NetworkLabel": "Réseau de règlement",
+    "x402Sepolia": "Réseau test Base Sepolia (eip155:84532 · Par défaut)",
+    "x402Mainnet": "Réseau principal Base Mainnet (eip155:8453 · Production)",
+    "x402TreasuryLabel": "Trésorerie canonique",
+    "x402UsdcLabel": "Contrat USDC",
+    "step1Title": "Étape 1 · Obtenir un portefeuille Base",
+    "step1Body": "Créez un portefeuille intelligent Base avec clé d’accès en 15 secondes — sans extension requise.",
+    "step1Link1": "Portefeuille intelligent Coinbase ↗",
+    "step1Link2": "Application Coinbase Wallet ↗",
+    "connectWalletBtn": "Connecter le portefeuille du navigateur",
+    "walletConnected": "Connecté :",
+    "walletUnavailable": "Aucun portefeuille EVM détecté — utilisez le lien Coinbase Smart Wallet ci-dessus.",
+    "step2Title": "Étape 2 · Obtenir des USDC sur Base",
+    "step2BodySepolia": "Réclamez gratuitement des ETH et USDC de test Base Sepolia via le robinet officiel Coinbase CDP.",
+    "step2BodyMainnet": "Approvisionnez votre portefeuille Base Mainnet en USDC via Coinbase Onramp ou Base Bridge.",
+    "step2LinkSepolia": "Ouvrir le robinet Base Sepolia ↗",
+    "step2LinkMainnet": "Approvisionner Base Mainnet USDC ↗",
+    "step3Title": "Étape 3 · Payer et activer l’accès",
+    "step3Body": "Envoyez des USDC vers 0x3a74772e925b54F7dAD7FD95c9Ba30825033f970 (veklom.base.eth) ou collez votre empreinte de transaction pour déverrouiller votre compteur.",
+    "txPlaceholder": "0x... hachage de transaction ou reçu X-PAYMENT",
+    "verifyBtn": "Vérifier et déverrouiller via x402",
+    "challengeBtn": "Obtenir le défi HTTP 402",
+    "verifying": "Vérification du règlement sur chaîne..."
+  },
+  "footer": {
+    "legalEntity": "© 2026 Veklom Inc. (LCSA #1846466-9 · Ontario, Canada). Tous droits réservés.",
+    "legal": "Mentions légales et confidentialité",
+    "safety": "Sécurité et gouvernance",
+    "readiness": "Matrice de préparation",
+    "partnerships": "partnerships@veklom.com",
+    "security": "security@veklom.com"
+  }
+}

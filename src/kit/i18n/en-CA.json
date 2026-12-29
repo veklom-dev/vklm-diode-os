@@ -1,0 +1,142 @@
+{
+  "locale": "en-CA",
+  "switchTo": "FR-CA",
+  "brandTagline": "INTELLIGENCE. ENGINEERED. VERIFIED.",
+  "nav": {
+    "hub": "Hub",
+    "skies": "Skies",
+    "box": "Box",
+    "dome": "Dome",
+    "triad": "Triad",
+    "activecore": "ActiveCore",
+    "kinetic3d": "Kinetic3D",
+    "allProducts": "All Products (29+)",
+    "allProductsTitle": "Complete VEKLOM Ecosystem Directory",
+    "allProductsSub": "Core flagships, security boundaries, spatial compute engines, and evaluated standards under CBCA #1846466-9.",
+    "close": "Close",
+    "readiness": "Readiness Matrix"
+  },
+  "epistemic": {
+    "legend": "Discoverable ≠ Authorized ≠ Executed ≠ Verified",
+    "unknown": "Idle / Unmeasured",
+    "active": "Live / In Progress",
+    "present": "Present / HTTP 200 (Not Independently Verified)",
+    "verified": "Independently Verified",
+    "degraded": "Degraded / Waiting",
+    "failed": "Failed / Denied (HTTP 423)"
+  },
+  "telemetry": {
+    "title": "Hybrid Cloud & Local Telemetry",
+    "cloudPlaneLabel": "CLOUD PLANE",
+    "cloudActive": "ACTIVE (CF EDGE)",
+    "cloudDegraded": "DEGRADED (EDGE FALLBACK)",
+    "edgePop": "Edge POP",
+    "chainLabel": "Base Sepolia (84532)",
+    "blockLabel": "Block",
+    "latencyLabel": "Edge RPC Latency",
+    "localHybridLabel": "LOCAL HYBRID",
+    "localStandby": "STANDBY (PROBE ON DEMAND)",
+    "localConnected": "ACTIVE (V-BRIDGE :47821)",
+    "localOffline": "OFFLINE (CLOUD EDGE MODE)",
+    "probeBtn": "Probe Local V-Bridge",
+    "refreshBtn": "Refresh Telemetry",
+    "probeNote": "On HTTPS origins, local 127.0.0.1:47821 is probed only on explicit click to keep page loads free of mixed-content errors."
+  },
+  "downloads": {
+    "title": "Public Download & Immediate Usage",
+    "sub": "Download the source, install via CLI/SDK, or pull the verified release directly. Zero gated sign-up required for local evaluation.",
+    "repoBtn": "GitHub Repository ↗",
+    "zipBtn": "Download ZIP Archive ↓",
+    "releaseBtn": "Releases ↗",
+    "copyBtn": "Copy",
+    "copiedBtn": "Copied ✓",
+    "cliLabel": "CLI / Install Command",
+    "quickstartLabel": "Quickstart Verification"
+  },
+  "meter": {
+    "title": "Free-to-Paid Limit Switchover & Attack Immunity",
+    "sub": "Every visitor starts with 10,000 free governed actions/month on a scoped meter key. Blocked attacks incur $0.00 (HTTP 423), and metered overage is hard-capped at $49/mo.",
+    "freeQuotaLabel": "Free Monthly Allowance",
+    "usedLabel": "Governed Actions Used",
+    "blockedLabel": "Blocked Attacks ($0.00 Immunity)",
+    "capLabel": "Monthly Spend Auto-Cap",
+    "statusLabel": "Metering State",
+    "statusFree": "FREE ALLOWANCE ACTIVE",
+    "status402": "QUOTA EXHAUSTED — HTTP 402 PAYMENT-REQUIRED",
+    "statusUnlocked": "PAID ENTITLEMENT ACTIVE",
+    "runActionBtn": "Run Governed Action",
+    "testImmunityBtn": "Test Attack Immunity ($0.00 · HTTP 423)",
+    "testSwitchoverBtn": "Test Quota Switchover (10,001st Call → HTTP 402)",
+    "refreshBtn": "Sync Meter",
+    "meterKeyLabel": "Visitor Meter Key",
+    "lastResponseLabel": "Live Edge Response"
+  },
+  "monetization": {
+    "title": "Sign Up & Join — Dual Card & x402 Monetization",
+    "sub": "No existing crypto wallet required. Subscribe by credit card via Stripe Checkout, or follow the 60-second Base USDC x402 onboarding rail below.",
+    "cardTabTitle": "Option A · Card / Fiat Checkout (No Crypto Required)",
+    "cardModeSandbox": "TEST MODE (Stripe Sandbox · acct_1UO8nXHsNxA3m5RY)",
+    "cardModeLive": "LIVE MODE (Stripe Production)",
+    "cardBtn": "Sign Up & Join (Card) →",
+    "cardOpening": "Creating Stripe Checkout Session...",
+    "cardErrorPrefix": "Checkout unavailable:",
+    "tiers": {
+      "free": {
+        "name": "Sovereign Free",
+        "price": "$0",
+        "period": "/ mo",
+        "desc": "10,000 free governed actions/mo · Local CLI & Edge telemetry · Attack Immunity ($0.00)"
+      },
+      "creator": {
+        "name": "Creator / Pro",
+        "price": "$29",
+        "period": "USD / mo",
+        "desc": "100,000 governed actions/mo · Signed Ed25519 receipts · Priority Edge POP routing"
+      },
+      "team": {
+        "name": "Pro Team",
+        "price": "$49",
+        "period": "USD / mo (Auto-Cap)",
+        "desc": "Hard $49/mo bill-shock cap · Multi-seat workspaces · Shared D1 metering & SIEM export"
+      },
+      "enterprise": {
+        "name": "Enterprise Sovereign",
+        "price": "$2,500",
+        "period": "USD / mo",
+        "desc": "Dedicated Quebec/Canada boundary · Law 25 / OSFI E-23 compliance packs · Air-gapped V-Diode"
+      }
+    },
+    "x402Title": "Option B · New to x402? Join in 60s (Base USDC)",
+    "x402NetworkLabel": "Settlement Network",
+    "x402Sepolia": "Base Sepolia Testnet (eip155:84532 · Default)",
+    "x402Mainnet": "Base Mainnet (eip155:8453 · Opt-In Production)",
+    "x402TreasuryLabel": "Canonical Treasury",
+    "x402UsdcLabel": "USDC Contract",
+    "step1Title": "Step 1 · Get a Base Wallet",
+    "step1Body": "Create a passkey Base Smart Wallet in 15 seconds — no browser extension required.",
+    "step1Link1": "Coinbase Smart Wallet ↗",
+    "step1Link2": "Coinbase Wallet App ↗",
+    "connectWalletBtn": "Connect Browser Wallet",
+    "walletConnected": "Connected:",
+    "walletUnavailable": "No injected EVM wallet detected — use Coinbase Smart Wallet link above.",
+    "step2Title": "Step 2 · Get Base USDC",
+    "step2BodySepolia": "Claim free Base Sepolia testnet ETH & USDC from the official Coinbase CDP Faucet.",
+    "step2BodyMainnet": "Fund your Base Mainnet wallet with USDC via Coinbase Onramp or Base Bridge.",
+    "step2LinkSepolia": "Open Base Sepolia Faucet ↗",
+    "step2LinkMainnet": "Fund Base Mainnet USDC ↗",
+    "step3Title": "Step 3 · Pay & Verify Entitlement",
+    "step3Body": "Send USDC to 0x3a74772e925b54F7dAD7FD95c9Ba30825033f970 (veklom.base.eth) or paste your settlement tx hash to unlock your meter immediately.",
+    "txPlaceholder": "0x... settlement transaction hash or X-PAYMENT receipt",
+    "verifyBtn": "Verify & Unlock via x402",
+    "challengeBtn": "Fetch HTTP 402 Challenge",
+    "verifying": "Verifying on-chain settlement..."
+  },
+  "footer": {
+    "legalEntity": "© 2026 Veklom Inc. (CBCA #1846466-9 · Ontario, Canada). All rights reserved.",
+    "legal": "Legal & Policies",
+    "safety": "Safety & Governance",
+    "readiness": "Readiness Matrix",
+    "partnerships": "partnerships@veklom.com",
+    "security": "security@veklom.com"
+  }
+}

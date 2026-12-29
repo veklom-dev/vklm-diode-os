@@ -41,6 +41,13 @@ import {
   WorkspaceTab,
 } from './types/system';
 import { DICTIONARIES, LOCALE_LABELS, LocaleCode, tx } from './utils/i18n';
+import { DiodeEcosystemLanding } from './components/DiodeEcosystemLanding';
+
+function isLocalRuntimeOrigin(): boolean {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || h === '::1';
+}
 
 function readInitialLocale(): LocaleCode {
   try {
@@ -52,7 +59,7 @@ function readInitialLocale(): LocaleCode {
   return 'en';
 }
 
-export default function App() {
+function DiodeWorkspace({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const [data, setData] = useState<BootstrapPayload | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('pipeline');
@@ -129,6 +136,10 @@ export default function App() {
   );
 
   const refreshBootstrap = useCallback(async () => {
+    if (!isLocalRuntimeOrigin()) {
+      setLoadError('Static Cloud Preview: local VKLM Diode OS backend (:3145) is not attached on static Pages. Return to the Ecosystem Landing for live Cloudflare Edge optical diode verification.');
+      return;
+    }
     try {
       const payload = await apiFetch<BootstrapPayload>('/api/v4/bootstrap');
       setData(payload);
@@ -144,6 +155,7 @@ export default function App() {
 
   // Live SSE Telemetry & Alert Triggers Stream
   useEffect(() => {
+    if (!isLocalRuntimeOrigin()) return;
     const es = new EventSource('/api/v4/telemetry/stream');
     es.onmessage = (event) => {
       try {
@@ -453,13 +465,24 @@ export default function App() {
         <div className="max-w-md w-full border border-red-300 dark:border-red-900 rounded-lg p-6 space-y-3 bg-white dark:bg-[#0F1521]">
           <h1 className="text-lg font-semibold text-red-600 dark:text-red-400">{dict.connectionError}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{loadError}</p>
-          <button
-            type="button"
-            onClick={refreshBootstrap}
-            className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md cursor-pointer"
-          >
-            {dict.retryConnection}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {onBackToEcosystem && (
+              <button
+                type="button"
+                onClick={onBackToEcosystem}
+                className="px-4 py-2 text-xs font-medium text-cyan-300 border border-cyan-500/40 rounded-md cursor-pointer"
+              >
+                ← Ecosystem Landing
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={refreshBootstrap}
+              className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md cursor-pointer"
+            >
+              {dict.retryConnection}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -1210,4 +1233,12 @@ export default function App() {
       />
     </div>
   );
+}
+
+export default function App() {
+  const [showWorkspace, setShowWorkspace] = useState(false);
+  if (showWorkspace) {
+    return <DiodeWorkspace onBackToEcosystem={() => setShowWorkspace(false)} />;
+  }
+  return <DiodeEcosystemLanding onOpenWorkspace={() => setShowWorkspace(true)} />;
 }

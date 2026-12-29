@@ -1,0 +1,188 @@
+/* VeklomActivityCue.css
+   Motion and epistemic colors only.
+   Condition/phase/liveness must come from real backend/RPC/bridge state. */
+
+:root {
+  --vac-unknown: var(--unknown, #64748B);
+  --vac-info: var(--info, #22D3EE);
+  --vac-present: var(--present, #B7C4D6);
+  --vac-verified: var(--verified, #10B981);
+  --vac-warn: var(--warn, #F59E0B);
+  --vac-danger: var(--danger, #EF4444);
+}
+
+.vac-root {
+  --vac-color: var(--vac-unknown);
+  --vac-speed-mult: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--vac-color);
+  vertical-align: middle;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.vac-root[data-surface="light"] {
+  --vac-present: #64748B;
+}
+
+.vac-root[data-surface="grayscale"] {
+  --vac-present: #E4E4E4;
+}
+
+/* Epistemic Color Contract (present != verified) */
+.vac-root[data-condition="unknown"] { --vac-color: var(--vac-unknown); }
+.vac-root[data-condition="active"] { --vac-color: var(--vac-info); }
+.vac-root[data-condition="present"] { --vac-color: var(--vac-present); }
+.vac-root[data-condition="verified"] { --vac-color: var(--vac-verified); }
+.vac-root[data-condition="degraded"] { --vac-color: var(--vac-warn); }
+.vac-root[data-condition="failed"] { --vac-color: var(--vac-danger); }
+
+.vac-root[data-liveness="healthy"] { --vac-speed-mult: 1; }
+.vac-root[data-liveness="waiting"] { --vac-speed-mult: 1.6; }
+.vac-root[data-liveness="stalled"] {
+  --vac-speed-mult: 2.5;
+  filter: saturate(0.5);
+  opacity: 0.78;
+}
+.vac-root[data-liveness="disconnected"] {
+  opacity: 0.55;
+}
+
+.vac-caption {
+  font-size: 12px;
+  color: var(--vk-ink, #FFFFFF);
+}
+
+.vac-caption-sub {
+  color: var(--vk-muted, #94A3B8);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.vac-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vk-ink, #FFFFFF);
+}
+
+.vac-token {
+  font-family: var(--vk-mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--vac-color);
+  white-space: nowrap;
+}
+
+.vac-glyph {
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* Blink — discovery */
+@keyframes vac-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+.vac-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: vac-blink;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: calc(3.2s * var(--vac-speed-mult));
+}
+
+@keyframes vac-orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.vac-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vac-orbit-spin calc(6s * var(--vac-speed-mult)) linear infinite;
+}
+
+/* V-pulse — authority */
+@keyframes vac-hex-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.vac-hex {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: vac-hex-pulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: calc(2.2s * var(--vac-speed-mult));
+}
+
+/* Orb / system — execution + hybrid */
+@keyframes vac-ring-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+.vac-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: vac-ring-pulse;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-duration: calc(1.9s * var(--vac-speed-mult));
+}
+.vac-ring-delay {
+  animation-delay: calc(0.85s * var(--vac-speed-mult));
+}
+
+/* Status wave — transport */
+@keyframes vac-wave {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.vac-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: vac-wave;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: calc(2.4s * var(--vac-speed-mult));
+}
+.vac-dot-2 { animation-delay: calc(0.2s * var(--vac-speed-mult)); }
+.vac-dot-3 { animation-delay: calc(0.4s * var(--vac-speed-mult)); }
+.vac-dot-4 { animation-delay: calc(0.6s * var(--vac-speed-mult)); }
+
+/* Terminal settle & disconnected freeze */
+.vac-frozen .vac-eye,
+.vac-frozen .vac-orbit,
+.vac-frozen .vac-hex,
+.vac-frozen .vac-ring,
+.vac-frozen .vac-dot,
+.vac-root[data-condition="verified"] .vac-eye,
+.vac-root[data-condition="verified"] .vac-orbit,
+.vac-root[data-condition="verified"] .vac-hex,
+.vac-root[data-condition="verified"] .vac-ring,
+.vac-root[data-condition="verified"] .vac-dot,
+.vac-root[data-condition="failed"] .vac-eye,
+.vac-root[data-condition="failed"] .vac-orbit,
+.vac-root[data-condition="failed"] .vac-hex,
+.vac-root[data-condition="failed"] .vac-ring,
+.vac-root[data-condition="failed"] .vac-dot,
+.vac-root[data-liveness="disconnected"] .vac-eye,
+.vac-root[data-liveness="disconnected"] .vac-orbit,
+.vac-root[data-liveness="disconnected"] .vac-hex,
+.vac-root[data-liveness="disconnected"] .vac-ring,
+.vac-root[data-liveness="disconnected"] .vac-dot {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vac-eye,
+  .vac-orbit,
+  .vac-hex,
+  .vac-ring,
+  .vac-dot {
+    animation: none !important;
+  }
+}
